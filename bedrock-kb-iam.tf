@@ -1,5 +1,4 @@
-data "aws_caller_identity" "current" {}
-data "aws_region" "current" {}
+
 
 resource "aws_iam_role" "bedrock_kb" {
   name = "boardgame-rules-bedrock-kb-role-${random_id.bucket_suffix.hex}"
