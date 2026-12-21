@@ -44,16 +44,13 @@ def _normalize_game(raw: str) -> str:
 
     return re.sub(r"[^a-z0-9]+", "-", cleaned).strip("-")
 
-def _tool_name(event, context) -> str:
-    custom = getattr(getattr(context, "client_context", None), "custom", None) or {}
-    name = custom.get("bedrockagentcoreToolName") or event.get("tool_name") or ""
-    return str(name)
-
 def _handle_list_games() -> dict:
+    print("Handling list games request...")
     games = _load_manifest()
     return {"games": games}
 
 def _handle_retrieve(event: dict) -> dict:
+    print("Handling retrieve request...")
     query = event.get("query", "")
     raw_game = event.get("game")
     top_k = int(event.get("top_k", 5))
@@ -78,13 +75,15 @@ def _handle_retrieve(event: dict) -> dict:
     return {"results": results}
 
 def handler(event, context):
-    payload = event if isinstance(event, dict) else {}
-    tool_name = _tool_name(payload, context)
+    print(f"Event: {event}")
+    print(f"Context: {context}")
+    tool_name = context.client_context.custom.get("bedrockAgentCoreToolName", "")
+    print(f"Tool name: {tool_name}")
 
     if tool_name.endswith("list_games"):
         return _handle_list_games()
 
-    if not tool_name or tool_name.endswith("kb_retrieve"):
-        return _handle_retrieve(payload)
+    if not tool_name or tool_name.endswith("retrieve_rules"):
+        return _handle_retrieve(event)
 
     raise ValueError(f"Unsupported tool: {tool_name}")
