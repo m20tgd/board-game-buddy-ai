@@ -1,0 +1,17 @@
+aws s3 sync ./your-folder s3://boardgame-rules-kb-611d0f84/rules/
+
+aws s3 ls s3://boardgame-rules-kb-611d0f84/ --recursive
+
+aws s3 cp ./aws/games.json s3://boardgame-rules-kb-611d0f84/manifests/
+
+aws s3 cp s3://boardgame-rules-kb-611d0f84/manifests/games.json .
+
+
+
+aws bedrock-agent start-ingestion-job --knowledge-base-id "$(terraform output -raw knowledge_base_id)" --data-source-id "$(terraform output -raw data_source_id)"
+
+aws bedrock-agent get-ingestion-job \
+  --knowledge-base-id "$(terraform output -raw knowledge_base_id)" \
+  --data-source-id "$(terraform output -raw data_source_id)" \
+  --ingestion-job-id "<job-id>" \
+  --query 'ingestionJob.{status:status,stats:statistics}'
