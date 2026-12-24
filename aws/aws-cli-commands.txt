@@ -1,8 +1,8 @@
-aws s3 sync ./your-folder s3://boardgame-rules-kb-611d0f84/rules/
+aws s3 sync ./rules s3://boardgame-rules-kb-611d0f84/rules/
 
 aws s3 ls s3://boardgame-rules-kb-611d0f84/ --recursive
 
-aws s3 cp ./aws/games.json s3://boardgame-rules-kb-611d0f84/manifests/
+aws s3 cp ./games.json s3://boardgame-rules-kb-611d0f84/manifests/
 
 aws s3 cp s3://boardgame-rules-kb-611d0f84/manifests/games.json .
 
